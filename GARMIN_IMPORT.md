@@ -48,6 +48,26 @@ git push
 
 GitHub Pages redeploys automatically.
 
+## Daily automation (Windows)
+
+[`garmin_auto.ps1`](garmin_auto.ps1) runs the import with the saved token,
+then commits and pushes `activities.json` if anything is new. Two scheduled
+tasks call it (Task Scheduler → Bibliothèque):
+
+- **Garmin import (21h)**: every day at 21:00.
+- **Garmin import (rattrapage)**: at logon and at unlock. If the last 21:00 run
+  was missed (PC off or asleep) or failed, it **asks** whether to import now.
+
+On failure a Windows notification appears; the log is `.garmin_auto/auto.log`.
+When the saved token expires, the run fails with a message telling you to
+run `python fetch_garmin.py` once by hand (email, password, 2FA).
+
+Remove both tasks:
+
+```powershell
+Unregister-ScheduledTask -TaskName "Garmin import*" -Confirm:$false
+```
+
 ## Good to know
 
 - **What you get:** distance, time, pace, elevation, heart rate and the **route

@@ -139,6 +139,12 @@ def login():
     except Exception:                      # noqa: BLE001 — fall back to fresh login
         pass
 
+    # Scheduled runs (garmin_auto.ps1) have nobody at the keyboard: fail fast
+    # with a clear message instead of waiting forever on an input() prompt.
+    if os.environ.get("GARMIN_NONINTERACTIVE"):
+        sys.exit("Saved Garmin token is missing or expired. Run "
+                 "'python fetch_garmin.py' once by hand (email, password, 2FA).")
+
     # 2) fresh interactive login (handles 2FA). Passing TOKENSTORE makes
     #    garminconnect persist the token itself (self.client.dump) after a
     #    successful login, so later runs resume from step 1 without logging in.

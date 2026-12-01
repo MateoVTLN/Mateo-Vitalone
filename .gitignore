@@ -11,6 +11,8 @@ activities/
 
 # Garmin Connect login token (fetch_garmin.py) — never commit
 .garmin_tokens/
+# garmin_auto.ps1 state + log
+.garmin_auto/
 STRAVA_EXPORT_IMPORT.md
 STRAVA_SETUP.md
 # Python
