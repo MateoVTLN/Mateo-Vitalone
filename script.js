@@ -108,7 +108,11 @@ function decodePolyline(str, precision = 5) {
     return coordinates;
 }
 
-const DARK_TILES = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
+// CARTO basemaps require an API key since late 2026. This key is public by design
+// (it ships to the browser) and is restricted to mateovtln.github.io in the CARTO
+// dashboard. Free tier: 5M requests/month. Manage it at carto.com/basemaps/apikey.
+const CARTO_KEY = "cb1_5jad_1_a80c2b033068d19ff119aeb8";
+const DARK_TILES = `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`;
 const TILE_ATTRIB = '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 
 /* ── Home: latest activities strip ─────────────────────────── */
