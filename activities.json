@@ -1,5 +1,27 @@
 [
  {
+  "id": 25290398631,
+  "name": "Carmaux Course à pied",
+  "distance": 225.6,
+  "moving_time": 141,
+  "elapsed_time": 150,
+  "total_elevation_gain": 2.0,
+  "type": "Run",
+  "sport_type": "Run",
+  "start_date": "2026-12-04T14:32:44Z",
+  "average_speed": 1.533,
+  "max_speed": 2.5290000438690186,
+  "average_heartrate": 85.0,
+  "max_heartrate": 95.0,
+  "kudos_count": 0,
+  "total_photo_count": 0,
+  "map": {
+   "summary_polyline": "ctzkGyvdL@MAAA?AAA?A?A?A?EBC?C?A?A@ABCBC@E@C@A@ABA@ABA@A@A@?@A@A@C@A@A@A@ABA?A@A@A@A@A@ABC@A@?@A@A??@A?A?@?C@A?ABC@C@CBCBA@CBC@ABC@A@ABC@ABC@A@A@A@A@A@ABA@A@A@A@AB?@A@?BABAB?@ABA@?BABA@ABADADAB?DABAB?BABC@A@A@A?A?A?C?A@C?CAA?A@A???A@?@?@A@?@A@?@A@?@?B?B?@@B?B?B@B?B?B?@?B?@?B?@?F?DA?A@?DC@ABABABAD?BABA@"
+  },
+  "photos_urls": [],
+  "source": "garmin"
+ },
+ {
   "id": 25270000103,
   "name": "Carmaux Course à pied",
   "distance": 982.2,
