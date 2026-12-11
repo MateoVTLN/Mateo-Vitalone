@@ -21,6 +21,9 @@ $LastRun  = Join-Path $StateDir "last_success.txt"
 $RunHour  = 21
 
 New-Item -ItemType Directory -Force $StateDir | Out-Null
+# Python prints UTF-8 (PYTHONIOENCODING below): decode it as such, or the log
+# shows "Course ├á pied" instead of "Course à pied".
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Add-Type -AssemblyName System.Windows.Forms
 
 function Write-Log($msg) {
