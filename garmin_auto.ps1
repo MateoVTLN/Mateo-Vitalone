@@ -46,8 +46,15 @@ function Invoke-Import {
     Set-Location $Repo
     Write-Log "--- import start ---"
     try {
-        git pull --ff-only --quiet 2>&1 | ForEach-Object { Write-Log "git: $_" }
-        if ($LASTEXITCODE -ne 0) { throw "git pull failed (local branch diverged from GitHub?)" }
+        $pull = git pull --ff-only --quiet 2>&1
+        $pullCode = $LASTEXITCODE
+        $pull | ForEach-Object { Write-Log "git: $_" }
+        if ($pullCode -ne 0) {
+            if ("$pull" -match "Could not resolve host|Failed to connect|timed out|unable to access") {
+                throw "Pas de connexion internet (GitHub injoignable)"
+            }
+            throw "git pull a échoué (branche locale différente de GitHub ?)"
+        }
 
         $env:GARMIN_NONINTERACTIVE = "1"
         $env:PYTHONIOENCODING = "utf-8"
@@ -84,10 +91,21 @@ if ($AtLogon) {
     if ((Get-LastSuccess) -ge $due) { exit 0 }   # nothing missed
 
     Start-Sleep -Seconds 30                      # let the desktop settle after logon
-    $answer = [System.Windows.Forms.MessageBox]::Show(
-        "L'import Garmin de $($due.ToString('dd/MM')) à 21h n'a pas eu lieu (PC éteint).`n`nLancer l'import maintenant ?",
+    Write-Log "missed run of $($due.ToString('yyyy-MM-dd')) 21:00 detected, asking (no answer within 30 min = task stopped)"
+    # A process started by Task Scheduler may not take the foreground, so the
+    # box used to open BEHIND other windows: own it by an invisible TopMost form.
+    $owner = New-Object System.Windows.Forms.Form -Property @{
+        TopMost = $true; ShowInTaskbar = $false; Opacity = 0
+        StartPosition = "CenterScreen"; Width = 1; Height = 1
+    }
+    $owner.Show()
+    $owner.Activate()
+    $answer = [System.Windows.Forms.MessageBox]::Show($owner,
+        "L'import Garmin du $($due.ToString('dd/MM')) à 21h n'a pas eu lieu (PC éteint, en veille ou échec).`n`nLancer l'import maintenant ?",
         "Import Garmin manqué", "YesNo", "Question")
-    if ($answer -ne "Yes") { Write-Log "missed run, user declined at logon"; exit 0 }
+    $owner.Dispose()
+    if ($answer -ne "Yes") { Write-Log "missed run, user declined"; exit 0 }
+    Write-Log "missed run, user accepted"
 }
 
 Invoke-Import
