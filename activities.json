@@ -1,5 +1,27 @@
 [
  {
+  "id": 25502985629,
+  "name": "Montauriol - E - Easy Jog Friday",
+  "distance": 9285.6,
+  "moving_time": 3004,
+  "elapsed_time": 3004,
+  "total_elevation_gain": 124.0,
+  "type": "Run",
+  "sport_type": "Run",
+  "start_date": "2026-12-25T14:24:06Z",
+  "average_speed": 3.091,
+  "max_speed": 4.394999980926514,
+  "average_heartrate": 157.0,
+  "max_heartrate": 178.0,
+  "kudos_count": 0,
+  "total_photo_count": 0,
+  "map": {
+   "summary_polyline": "id_lGo_gMK@s@pBo@pAWl@[nAwAfDkBtG}DbLUbAe@pFB`BPrBB|APfEJp@D`B\\rCBhAEnAY~BSz@o@xAKb@JrDBVTl@zAbB`AfBr@vCBhAUrBWjFCnDOlACnAJnBRn@n@fAJ\\OxB[pB?vGDn@\\|A\\pCp@jBx@tAV~@LhCPrMQ|A]dBYl@[^{Ap@kAR}@HcA?c@D]PKTAZl@pAX~@d@pCHhCh@bE@h@E|@e@jCe@bAw@|Bq@pDYl@mAzA_BpEWh@s@~@Kd@DXHLTHzAB|Bj@vC|@V@`@MbBeAdBu@rC}AN]Hm@EgDJcAJe@Zs@TS^Eb@H^\\^p@jCfDfAjBlBlBn@hAzApAf@R`C_@dCOj@MR@ZJbCvBzAdBz@h@lBr@^XnAlBlAtAf@t@b@TT@PGtAm@vDsArCsAj@Kh@@rC~@pD^lACfBa@fBPlFOlC@d@MrBmAv@MhACh@OfCiBb@g@Ti@LeA@cBKoA[sAc@eAw@mAK_@Co@Pk@NOTC`B^hAQfBT\\EzA_@d@?b@MlAs@z@_Ad@yAb@aA`@c@p@a@lAcA|@oAJ[?YMc@eAaB]q@o@qBwA}Ay@}Ak@u@yAcAqAqAqA{@kAk@eBcAm@q@aDuIy@eBs@qCgBcFiAiCo@a@gCUiA@]IUOOc@Ea@LcBf@{D@c@Gi@Oe@a@a@c@Qs@Kc@WKYGy@GK_@c@a@O"
+  },
+  "photos_urls": [],
+  "source": "garmin"
+ },
+ {
   "id": 25494384547,
   "name": "Carmaux - C - 10x400m Thursday",
   "distance": 10155.5,
